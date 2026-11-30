@@ -2,7 +2,7 @@
 
 **Pratixit Tripathy** · BSc Mathematics, Modelling and Data Analytics · Constructor University, Bremen
 
-Four undergraduate coursework projects from Computational Modelling, Fall 2026. They examine how mathematical models, numerical algorithms and validation experiments work together across deterministic dynamics, electrostatics and stochastic systems.
+Four undergraduate coursework projects from Computational Modelling, Fall 2026. They examine how mathematical models, numerical algorithms and validation experiments work together across deterministic dynamics, electrostatics and stochastic systems. All projects received a grade of 100%, equivalent to a 1.00 on the German Scale.
 
 My contributions across these projects include **mathematical derivations, experiment design, analysis, interpretation of results and scientific report writing**. The reports present the mathematical reasoning; the accompanying Python scripts make the numerical procedures available for inspection and reproduction.
 
