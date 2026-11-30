@@ -1,2 +1,60 @@
-# computational-modelling
-“Undergraduate computational modelling projects covering differential equations, stochastic processes and nonlinear dynamics.”
+# Computational Modelling
+
+**Pratixit Tripathy** · BSc Mathematics, Modelling and Data Analytics · Constructor University, Bremen
+
+Four undergraduate coursework projects from Computational Modelling, Fall 2026. They examine how mathematical models, numerical algorithms and validation experiments work together across deterministic dynamics, electrostatics and stochastic systems.
+
+My contributions across these projects include **mathematical derivations, experiment design, analysis, interpretation of results and scientific report writing**. The reports present the mathematical reasoning; the accompanying Python scripts make the numerical procedures available for inspection and reproduction.
+
+## Projects
+
+| Project | Mathematical and computational focus | Materials |
+| --- | --- | --- |
+| Atmospheric reentry | Coupled ODEs; Euler and midpoint integration; drag; convergence checks | [Overview](01-atmospheric-reentry/) · [Report](01-atmospheric-reentry/report.pdf) · [Code](01-atmospheric-reentry/src/simulation.py) |
+| Electrostatics | Poisson/Laplace equations; finite differences; Jacobi, Gauss-Seidel and SOR; residuals | [Overview](02-electrostatics/) · [Report](02-electrostatics/report.pdf) · [Code](02-electrostatics/src/simulation.py) |
+| Stochastic traffic | TASEP; current-density relations; phase diagrams; finite-size effects and statistical uncertainty | [Overview](03-stochastic-traffic/) · [Report](03-stochastic-traffic/report.pdf) · [Code](03-stochastic-traffic/src/simulation.py) |
+| The Gauss map | Fixed points; stability; bifurcations; Lyapunov exponents; root-finding convergence | [Overview](04-gauss-map/) · [Report](04-gauss-map/report.pdf) · [Code](04-gauss-map/src/simulation.py) |
+
+Each project page contains a short explanation, representative figures, a PDF report and run instructions. The submitted reports remain the detailed account of the coursework. This repository organizes that material as a research-internship portfolio.
+
+## Run a short demonstration
+
+Download or clone this repository, then open a terminal in its root directory. Use Python 3.12 and preferably a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it with `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\activate` in Windows Command Prompt. Then:
+
+```bash
+python -m pip install -r requirements.txt
+python run.py reentry
+python run.py electrostatics
+python run.py traffic
+python run.py gauss
+```
+
+The default `demo` mode uses a short workflow for reviewing the project. **It does not reproduce the full report or run every validation experiment.** Outputs are saved under `outputs/<project-folder>/demo/`, including figures, console output and an `execution.json` record with settings, runtime and package versions. Plot windows are disabled by default; add `--show` to open them.
+
+## Full coursework workflows
+
+```bash
+python run.py reentry --mode full
+python run.py electrostatics --mode full
+python run.py traffic --mode full
+python run.py gauss --mode full
+```
+
+Full mode runs the archived scripts with their original scientific settings. It can take substantially longer, especially for the stochastic traffic simulations and parameter sweeps. It saves results separately under `outputs/<project-folder>/full/`. The launcher changes output locations and plotting options, while the original algorithms remain in each project's `src/simulation.py`.
+
+The runtime dependencies are **NumPy, Matplotlib, Numba and mpmath**. Numba compiles the traffic-simulation loops and therefore adds an initial compilation delay. mpmath is used for high-precision root-finding validation in the Gauss-map project.
+
+## Reading the work
+
+- For deterministic model formulation and convergence, start with **atmospheric reentry**.
+- For iterative algorithms, stopping criteria and spatial discretization, see **electrostatics**.
+- For stochastic simulation, uncertainty and theoretical comparisons, see **traffic flow**.
+- For nonlinear dynamics and mathematical validation, see **the Gauss map**.
+
+See [VALIDATION.md](VALIDATION.md) for the checks performed on this portfolio package. Original scientific references are included in the individual reports where applicable.
